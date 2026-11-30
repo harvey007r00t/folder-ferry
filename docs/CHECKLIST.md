@@ -40,7 +40,7 @@ Open these in the browser, signed in as either account:
 git clone https://github.com/harvey007r00t/folder-ferry.git
 cd folder-ferry
 ./install.sh
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.local/share/folder-ferry/bin:$PATH"
 ```
 
 No git? Download the ZIP, unzip it, and run `./install.sh` inside.
@@ -98,6 +98,12 @@ Then watch progress:
 ```bash
 ferry status --folders
 ferry watch
+```
+
+When the work phases finish:
+
+```bash
+ferry verify --what all --checksum
 ```
 
 ## If something fails

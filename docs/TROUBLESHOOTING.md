@@ -1,5 +1,9 @@
 # Troubleshooting
 
+> **rclone command not found?** The installer keeps rclone at
+> `~/.local/share/folder-ferry/bin/rclone`. Add that directory to `PATH`, or replace
+> `rclone` in the commands below with the full path.
+
 ## Setup and OAuth
 
 ### “Access blocked: Folder Ferry has not completed verification”
@@ -93,7 +97,7 @@ Drive refused two identical names. The extra copy is stored as
 
 ## Verification
 
-### `verify_rc=1` after all phases
+### `verify_rc=1` after all work phases
 
 Read the generated report. Common causes:
 

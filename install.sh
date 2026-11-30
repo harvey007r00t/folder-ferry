@@ -96,9 +96,10 @@ echo
 echo "Folder Ferry installed."
 echo "  home: $FERRY_HOME"
 echo "  commands: $BIN_DIR/ferry and $BIN_DIR/porter"
-case ":$PATH:" in
-  *":$BIN_DIR:"*) ;;
-  *) echo "  Add this to your shell profile: export PATH=\"$BIN_DIR:\$PATH\"" ;;
-esac
+echo "  rclone:   $FERRY_HOME/bin/rclone"
+if [[ ":$PATH:" != *":$BIN_DIR:"* || ":$PATH:" != *":$FERRY_HOME/bin:"* ]]; then
+  echo "  Add this to your shell profile:"
+  echo "    export PATH=\"$BIN_DIR:$FERRY_HOME/bin:\$PATH\""
+fi
 echo
 echo "Next: ferry setup"

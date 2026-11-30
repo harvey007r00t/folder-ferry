@@ -6,7 +6,7 @@ import hashlib
 import re
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def now_iso() -> str:

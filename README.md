@@ -77,18 +77,29 @@ cd folder-ferry
 
 No git? Download the ZIP from GitHub, unzip it, and run `./install.sh` inside.
 
-If `~/.local/bin` is not on your `PATH`, add it:
+Add both the Folder Ferry launchers and its bundled rclone to `PATH`:
 
 ```bash
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.local/share/folder-ferry/bin:$PATH"
 ```
 
 Then:
 
 ```bash
-ferry setup      # one-time Google login + destination + preflight
-ferry start      # plan + run; safe to stop and resume
+ferry setup      # guided OAuth + source folder + destination
+ferry doctor     # read-only check of the completed setup
+ferry start      # build the plan and run the four work phases
 ferry status     # progress
+```
+
+If setup asks whether you shared the source folder, answer **Yes** only after
+sharing it to the destination as **Viewer**. If you skip that, run
+`ferry preflight --yes` after sharing, before a large run.
+
+After all work phases finish:
+
+```bash
+ferry verify --what all --checksum
 ```
 
 That is the whole normal workflow. The same commands work as `porter` if you prefer
@@ -123,6 +134,7 @@ The installer is intentionally boring:
 - checks Python 3.11+
 - downloads the pinned official **rclone v1.76.0** binary
 - verifies its SHA-256 against the checksum published by the rclone project
+- places rclone at `~/.local/share/folder-ferry/bin/rclone`
 - copies the Python application into `~/.local/share/folder-ferry/app`
 - creates `ferry` and `porter` launchers in `~/.local/bin`
 - creates a private config at `~/.local/share/folder-ferry/config.toml`
@@ -161,7 +173,7 @@ browser profiles. This public version removes that mess:
 - **one `ferry setup` command**
 - **no personal IDs in the source**
 - **explicit two-profile guidance**
-- **preflight before any real write**
+- **a preflight/doctor path before the first large run**
 - **a separate detailed walkthrough with diagrams** in [docs/SETUP.md](docs/SETUP.md)
 
 ### The 60-second version
@@ -177,8 +189,8 @@ browser profiles. This public version removes that mess:
      the source folder URL/ID (or set it in rclone's advanced config)
    - `gd2` = destination account, with `root_folder_id` blank
 7. Share the source folder with the destination account as **Viewer**.
-8. Run preflight after sharing. If setup already offered it before you shared,
-   answer No, then run `ferry preflight --yes`.
+8. If setup asked whether you shared and you answered No, run
+   `ferry preflight --yes` after step 7. Otherwise setup already ran it.
 
 Google Cloud UI labels change; the linked walkthrough gives the exact sequence,
 the two-Chrome-profile routing trick, publishing advice for long-lived refresh
@@ -202,7 +214,10 @@ profile can answer it.
 
 rclone stores access/refresh tokens in `~/.config/rclone/rclone.conf` (mode 600).
 The OAuth Client ID and secret are pasted into rclone, not this repository.
-Folder Ferry only reads those remotes. Check with:
+Folder Ferry only reads those remotes.
+
+The installer includes rclone at `~/.local/share/folder-ferry/bin/rclone`; add that
+directory to `PATH` if `rclone` is not found. Check with:
 
 ```bash
 rclone config file
@@ -213,8 +228,8 @@ ferry doctor
 
 | Command | What it does |
 |---|---|
-| `ferry setup` | Guided login, destination, scope name, preflight |
-| `ferry start` | **Recommended:** build the plan and run all phases |
+| `ferry setup` | Guided login, destination, scope name, optional preflight |
+| `ferry start` | **Recommended:** plan + copy, extract, dirs and duplicates |
 | `ferry status` | Show progress, plan counts, failures |
 | `ferry status --folders` | Folder-wise copy progress bars |
 | `ferry watch` | Live loading-screen view of folder progress |
@@ -253,13 +268,16 @@ to remember work-item IDs; `status` shows them if you ever need `reset`.
 
 ## How it works
 
-Folder Ferry runs these phases in order and records every item in SQLite:
+The run engine handles four work phases in order and records every item in SQLite:
 
 1. **copy** — copy the tree, skipping archives marked for extraction
 2. **extract** — extract only reviewed `extract` archives into their parent folders
 3. **dirs** — recreate empty folders
 4. **duplicates** — preserve extra files with the same name using Drive IDs
-5. **verify** — compare copied files, extracted manifests, and empty folders
+
+**Verification is a separate command:** `ferry verify --what all` compares copied
+files, extracted manifests, and empty folders after the work phases. `ferry start`
+does not silently run verification.
 
 ### Live refresh
 
@@ -330,8 +348,8 @@ Folder Ferry is deliberately narrow:
 - confirmation is on by default
 - tokens stay in `~/.config/rclone/rclone.conf`, mode 600; the repo contains no
   credentials
-- preflight writes and removes a temporary folder on the destination before a real
-  run
+- preflight, when run, writes and removes a temporary folder on the destination
+  before a real run; `ferry start` does not silently run preflight for you
 - Google malware/spam blocks are reported, never bypassed
 
 Read [SECURITY.md](SECURITY.md) before running a migration.
@@ -373,6 +391,7 @@ Never commit `config.toml`, `rclone.conf`, inventory, state, logs, or reports.
 
 ```bash
 ./install.sh
+export PATH="$HOME/.local/bin:$HOME/.local/share/folder-ferry/bin:$PATH"
 ferry setup
 ferry start --minutes 240
 ```
@@ -388,7 +407,7 @@ duplicates   done=1
 extract      done=38
 ```
 
-When all phases are done:
+When all work phases are done:
 
 ```bash
 ferry verify --what all --checksum
@@ -403,7 +422,7 @@ If you want a scheduled overnight window, see [docs/RUNBOOK.md](docs/RUNBOOK.md)
 | Symptom | Fix |
 |---|---|
 | `config not found` | Run `ferry setup` |
-| `rclone was not found` | Run `./install.sh`, or set `[rclone] binary` |
+| `rclone was not found` | Add `~/.local/share/folder-ferry/bin` to `PATH`, or set `[rclone] binary` |
 | Wrong Google account | Re-run `rclone config reconnect gd1:` in the correct browser profile |
 | Login dies after 7 days | Publish the OAuth app; Testing-mode refresh tokens expire |
 | `403 userRateLimitExceeded` | Lower `tpslimit`, wait, then resume |

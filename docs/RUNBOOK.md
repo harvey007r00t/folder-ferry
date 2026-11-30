@@ -9,7 +9,7 @@ and recovery.
 git clone https://github.com/harvey007r00t/folder-ferry.git
 cd folder-ferry
 ./install.sh
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.local/share/folder-ferry/bin:$PATH"
 ferry setup
 ```
 
@@ -131,7 +131,7 @@ error are preserved.
 
 ## Verify
 
-After all phases:
+After all work phases:
 
 ```bash
 ferry verify --what all

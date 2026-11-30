@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "folder-ferry"
-version = "1.0.0"
+version = "1.0.1"
 description = "A resumable, verified folder migration layer for rclone and Google Drive"
 readme = "README.md"
 license = { file = "LICENSE" }

@@ -34,6 +34,10 @@ This is the part people ask about most:
 Nothing is pasted into this repository. Folder Ferry reads rclone's stored
 credentials; it never writes a token to `config.toml`, `state/`, or the project.
 
+The installer includes rclone at
+`~/.local/share/folder-ferry/bin/rclone`. Add that directory to `PATH`, or use the
+full path in the examples below if `rclone: command not found`.
+
 Check the path with:
 
 ```bash
@@ -142,7 +146,7 @@ cd folder-ferry
 If needed:
 
 ```bash
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.local/share/folder-ferry/bin:$PATH"
 ```
 
 Check:
@@ -322,6 +326,13 @@ ferry start --yes --minutes 240
 
 Stop and resume any time. Rerunning `ferry start` is safe; completed work is
 skipped.
+
+When the copy, extract, dirs and duplicate work phases are done, run the separate
+verification command:
+
+```bash
+ferry verify --what all --checksum
+```
 
 ---
 

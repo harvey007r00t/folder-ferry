@@ -10,6 +10,9 @@ If an image does not match your screen, use the text in
 The safe rule: **client ID and secret go to rclone; tokens stay in
 `~/.config/rclone/rclone.conf`; nothing secret goes into this repository.**
 
+The installer keeps rclone at `~/.local/share/folder-ferry/bin/rclone`. Add that
+directory to `PATH` (or use the full path) if `rclone` is not found.
+
 ## 1. Google Cloud — steps 1 to 6
 
 ![Google Cloud click map](images/google-cloud-click-map.svg)
@@ -83,6 +86,12 @@ ferry status --folders
 ferry watch
 ```
 
+When the work phases finish:
+
+```bash
+ferry verify --what all --checksum
+```
+
 ## 5. Where every value goes
 
 | Value | Destination |
@@ -104,6 +113,7 @@ ferry watch
 | `gd1` lists the whole Drive | Set `root_folder_id`; setup requires it unless already scoped |
 | Server-side copy warns | Share the source folder as Viewer; rerun preflight |
 | Google malware/spam block | Not bypassed; source remains untouched |
+| `rclone: command not found` | Add `~/.local/share/folder-ferry/bin` to `PATH` |
 | `verify_rc=1` | Read the report; colliding archives or blocked/missing files |
 
 Full sequence: [SETUP.md](SETUP.md).  

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1 — 2026-11-30
+
+Correctness pass for the public README and setup flow.
+
+- README now separates the four run phases from the separate `ferry verify` step.
+- Preflight is documented as recommended/optional, not implied to run before every start.
+- Fixed the setup/share/preflight wording: setup asks about sharing before offering preflight.
+- Added the bundled rclone path and `PATH` export instructions everywhere rclone is invoked.
+- The installer now prints both the launcher directory and the bundled rclone directory.
+- Added verification and `ferry doctor` to the quick-start and checklist flows.
+
 ## 1.0.0 — 2026-11-30
 
 Initial public release.
