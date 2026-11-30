@@ -32,6 +32,7 @@ jobs:
           ACTUAL=$(sha256sum /tmp/rclone.zip | awk '{print $1}')
           test "$EXPECTED" = "$ACTUAL"
           unzip -q /tmp/rclone.zip -d /tmp/rclone-unpack
+          mkdir -p bin
           install -m 755 "/tmp/rclone-unpack/rclone-v${VERSION}-linux-amd64/rclone" bin/rclone
           bin/rclone version
       - name: Test
