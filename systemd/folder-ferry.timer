@@ -1,0 +1,11 @@
+[Unit]
+Description=Nightly Folder Ferry window
+
+[Timer]
+OnCalendar=*-*-* 22:00:00
+Persistent=true
+RandomizedDelaySec=10m
+Unit=folder-ferry.service
+
+[Install]
+WantedBy=timers.target

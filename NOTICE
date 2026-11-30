@@ -1,0 +1,11 @@
+Folder Ferry is an independent orchestration layer around rclone.
+
+It is not affiliated with, endorsed by, or sponsored by Google LLC or the
+rclone project. Google Drive is a trademark of Google LLC. rclone is a
+separate MIT-licensed project: https://rclone.org/
+
+The installer downloads the official rclone binary and verifies its SHA-256
+against the checksum published by the rclone project. No rclone binary is
+stored in this repository.
+
+Folder Ferry's own source is MIT licensed; see LICENSE.

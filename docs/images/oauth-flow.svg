@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+  <title id="title">OAuth setup flow</title>
+  <desc id="desc">One OAuth desktop client authorizes two rclone remotes, one per Google account.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.title{font:700 22px ui-sans-serif,system-ui,sans-serif;fill:#122033}
+      .h{font:700 17px ui-sans-serif,system-ui,sans-serif;fill:#122033}
+      .t{font:14px ui-sans-serif,system-ui,sans-serif;fill:#33475f}
+      .small{font:12px ui-sans-serif,system-ui,sans-serif;fill:#52657c}
+      .mono{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#122033}
+      .box{fill:#fff;stroke:#c9d5e6;stroke-width:2}
+      .a{stroke:#60758d;stroke-width:2.5;fill:none;marker-end:url(#a)}
+      .accent{fill:#eef5ff;stroke:#bcd4f2}
+    </style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#60758d"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1000" height="520" rx="20"/>
+  <text x="36" y="46" class="title">One OAuth client, two Google accounts</text>
+  <text x="36" y="72" class="t">The client identifies the app; the browser profile chooses the Drive account.</text>
+
+  <rect class="box accent" x="36" y="105" width="250" height="120" rx="14"/>
+  <text x="56" y="137" class="h">Google Cloud project</text>
+  <text x="56" y="162" class="t">Enable Google Drive API</text>
+  <text x="56" y="184" class="t">OAuth consent: External</text>
+  <text x="56" y="206" class="t">Scope: .../auth/drive</text>
+
+  <rect class="box accent" x="36" y="255" width="250" height="120" rx="14"/>
+  <text x="56" y="287" class="h">Desktop OAuth client</text>
+  <text x="56" y="312" class="t">Create client ID + secret</text>
+  <text x="56" y="334" class="t">Publish app if you need</text>
+  <text x="56" y="356" class="t">long-lived refresh tokens</text>
+
+  <path class="a" d="M286 165 L370 165"/>
+  <path class="a" d="M286 315 L370 315"/>
+
+  <rect class="box" x="390" y="105" width="250" height="120" rx="14"/>
+  <text x="410" y="137" class="h">rclone gd1</text>
+  <text x="410" y="162" class="t">Source account</text>
+  <text x="410" y="184" class="small">root_folder_id = source folder</text>
+  <text x="410" y="206" class="small">Sign in with source profile</text>
+
+  <rect class="box" x="390" y="255" width="250" height="120" rx="14"/>
+  <text x="410" y="287" class="h">rclone gd2</text>
+  <text x="410" y="312" class="t">Destination account</text>
+  <text x="410" y="334" class="small">root_folder_id = blank</text>
+  <text x="410" y="356" class="small">Sign in with destination profile</text>
+
+  <path class="a" d="M640 165 L724 165"/>
+  <path class="a" d="M640 315 L724 315"/>
+
+  <rect class="box" x="744" y="105" width="220" height="270" rx="14" fill="#f3fff9" stroke="#c9e6d9"/>
+  <text x="764" y="137" class="h">Folder Ferry</text>
+  <text x="764" y="162" class="t">Reads both remotes</text>
+  <text x="764" y="184" class="t">Runs preflight</text>
+  <text x="764" y="206" class="t">Plans the migration</text>
+  <text x="764" y="228" class="t">Resumes safely</text>
+  <text x="764" y="250" class="t">Verifies the result</text>
+  <text x="764" y="286" class="small">Tokens remain in</text>
+  <text x="764" y="306" class="small">~/.config/rclone</text>
+  <text x="764" y="326" class="small">Never in this repo.</text>
+
+  <rect x="36" y="430" width="928" height="52" rx="10" fill="#fff7e8" stroke="#f0dfbe"/>
+  <text x="56" y="461" class="t">Tip: use two Chrome profiles, or copy the rclone login URL into the correct profile before approving.</text>
+</svg>

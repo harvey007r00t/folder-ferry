@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" role="img" aria-labelledby="title desc">
+  <title id="title">Google Drive share click map</title>
+  <desc id="desc">Annotated Drive dialog showing where to click Share, enter the destination account, choose Viewer, and send.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}
+      .title{font-family:ui-sans-serif,system-ui,sans-serif;font-size:24px;font-weight:700;fill:#122033}
+      .sub{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#52657c}
+      .card{fill:#fff;stroke:#c9d5e6;stroke-width:2}
+      .chrome{fill:#edf3fa}
+      .h{font-family:ui-sans-serif,system-ui,sans-serif;font-size:15px;font-weight:700;fill:#122033}
+      .t{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;fill:#33475f}
+      .small{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;fill:#52657c}
+      .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;fill:#122033}
+      .field{fill:#fff;stroke:#c7d3e1;stroke-width:1.5}
+      .blue{fill:#1a73e8}
+      .bluetext{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;font-weight:700;fill:#fff}
+      .gold{fill:#f0a93b;stroke:#fff;stroke-width:3.5}
+      .stepnum{font-family:ui-sans-serif,system-ui,sans-serif;font-size:13px;font-weight:700;fill:#122033;text-anchor:middle}
+      .warn{fill:#fff0f0;stroke:#f1c9c9;stroke-width:2}
+      .ok{fill:#f3fff9;stroke:#c9e6d9;stroke-width:2}
+      .goldbox{fill:#fff7e8;stroke:#f0dfbe;stroke-width:2}
+    </style>
+    <filter id="pinShadow" x="-80%" y="-80%" width="260%" height="260%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0b2239" flood-opacity=".35"/>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="1100" height="720" rx="22"/>
+  <text x="40" y="44" class="title">Google Drive click map — share the source folder</text>
+  <text x="40" y="70" class="sub">Share the folder itself with the destination account as Viewer. Never give Editor.</text>
+
+  <rect class="card" x="40" y="104" width="620" height="480" rx="14"/>
+  <rect class="chrome" x="40" y="104" width="620" height="38" rx="14"/>
+  <rect x="40" y="128" width="620" height="14" fill="#edf3fa"/>
+  <circle cx="62" cy="121" r="5" fill="#ff6b6b"/><circle cx="80" cy="121" r="5" fill="#ffd166"/><circle cx="98" cy="121" r="5" fill="#55d6be"/>
+  <text x="120" y="126" class="small">drive.google.com</text>
+
+  <text x="60" y="172" class="small">My Drive  ›  Source Folder</text>
+  <text x="60" y="204" class="h">Source Folder</text>
+  <rect x="486" y="184" width="70" height="28" rx="14" fill="#e8f0fe" stroke="#1a73e8"/>
+  <text x="521" y="202" text-anchor="middle" class="small" fill="#1a5f9e">Share</text>
+  <g filter="url(#pinShadow)"><circle class="gold" cx="580" cy="198" r="15"/><text x="580" y="203" class="stepnum">1</text></g>
+
+  <rect x="60" y="226" width="580" height="1" fill="#e2e9f2"/>
+  <text x="60" y="252" class="small">Name</text><text x="370" y="252" class="small">Owner</text><text x="520" y="252" class="small">Modified</text>
+  <rect x="60" y="264" width="580" height="28" rx="4" fill="#f7fafc"/>
+  <text x="72" y="283" class="t">📁  2022</text><text x="370" y="283" class="small">source</text><text x="520" y="283" class="small">today</text>
+  <rect x="60" y="300" width="580" height="28" rx="4" fill="#f7fafc"/>
+  <text x="72" y="319" class="t">📁  Personal</text><text x="370" y="319" class="small">source</text><text x="520" y="319" class="small">today</text>
+
+  <rect x="86" y="330" width="508" height="218" rx="10" fill="#fff" stroke="#c9d5e6" stroke-width="2"/>
+  <text x="106" y="360" class="h">Share “Source Folder”</text>
+  <text x="106" y="382" class="small">Add people and groups</text>
+  <rect class="field" x="106" y="392" width="468" height="30" rx="5"/>
+  <text x="116" y="412" class="mono">destination-account@gmail.com</text>
+  <g filter="url(#pinShadow)"><circle class="gold" cx="554" cy="406" r="15"/><text x="554" y="411" class="stepnum">2</text></g>
+
+  <rect class="field" x="106" y="434" width="256" height="30" rx="5"/>
+  <text x="116" y="454" class="t">destination-account</text>
+  <text x="318" y="454" class="small">▾</text>
+  <rect x="376" y="434" width="112" height="30" rx="5" fill="#e8f0fe" stroke="#1a73e8"/>
+  <text x="432" y="454" text-anchor="middle" class="t" fill="#1a5f9e">Viewer  ▾</text>
+  <g filter="url(#pinShadow)"><circle class="gold" cx="554" cy="449" r="15"/><text x="554" y="454" class="stepnum">3</text></g>
+
+  <text x="106" y="490" class="small">Viewer can see and copy. They cannot edit or delete.</text>
+  <rect class="blue" x="422" y="502" width="64" height="28" rx="14"/>
+  <text x="454" y="520" text-anchor="middle" class="bluetext">Send</text>
+  <g filter="url(#pinShadow)"><circle class="gold" cx="554" cy="516" r="15"/><text x="554" y="521" class="stepnum">4</text></g>
+
+  <text x="106" y="552" class="small">Do not share “My Drive” and do not choose Editor.</text>
+
+  <rect class="card" x="700" y="104" width="360" height="480" rx="14"/>
+  <text x="720" y="138" class="h">Click order</text>
+  <g class="t">
+    <text x="720" y="176"><tspan font-weight="700">1</tspan>  Click <tspan font-weight="700">Share</tspan> on the source</text>
+    <text x="742" y="194">folder — not its parent.</text>
+    <text x="720" y="226"><tspan font-weight="700">2</tspan>  Enter the <tspan font-weight="700">destination</tspan> Google</text>
+    <text x="742" y="244">account email.</text>
+    <text x="720" y="276"><tspan font-weight="700">3</tspan>  Change the role to <tspan font-weight="700">Viewer</tspan>.</text>
+    <text x="720" y="308"><tspan font-weight="700">4</tspan>  Click <tspan font-weight="700">Send</tspan>.</text>
+    <text x="720" y="340"><tspan font-weight="700">5</tspan>  Back in setup, answer <tspan class="mono">y</tspan> to</text>
+    <text x="742" y="358">“Have you shared it yet?”</text>
+  </g>
+
+  <rect class="goldbox" x="720" y="386" width="320" height="76" rx="8"/>
+  <text x="736" y="410" class="h" font-size="13">Why Viewer?</text>
+  <text x="736" y="432" class="t">Server-side copy needs read access.</text>
+  <text x="736" y="450" class="t">Editor is unnecessary and risky.</text>
+
+  <rect class="warn" x="720" y="478" width="320" height="76" rx="8"/>
+  <text x="736" y="502" class="h" font-size="13">Wrong folder?</text>
+  <text x="736" y="524" class="t">If you shared the parent, stop and</text>
+  <text x="736" y="542" class="t">revoke it; share only the source folder.</text>
+
+  <rect class="ok" x="40" y="604" width="1020" height="82" rx="12"/>
+  <text x="60" y="634" class="h">This is what makes server-side copy possible</text>
+  <text x="60" y="658" class="t">If you skip this, Folder Ferry warns and falls back to downloading and uploading through your machine. The copy can still finish, but it uses your bandwidth and local time.</text>
+  <text x="60" y="676" class="small">Google’s malware/spam block is separate and is never bypassed.</text>
+</svg>

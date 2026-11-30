@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test dependencies
+        run: python -m pip install -e ".[test]"
+      - name: Install pinned rclone
+        run: |
+          set -euo pipefail
+          VERSION=1.76.0
+          ZIP="rclone-v${VERSION}-linux-amd64.zip"
+          curl -fsSL "https://downloads.rclone.org/v${VERSION}/${ZIP}" -o /tmp/rclone.zip
+          curl -fsSL "https://downloads.rclone.org/v${VERSION}/SHA256SUMS" -o /tmp/SHA256SUMS
+          EXPECTED=$(awk -v z="$ZIP" '$2==z {print $1}' /tmp/SHA256SUMS)
+          ACTUAL=$(sha256sum /tmp/rclone.zip | awk '{print $1}')
+          test "$EXPECTED" = "$ACTUAL"
+          unzip -q /tmp/rclone.zip -d /tmp/rclone-unpack
+          install -m 755 "/tmp/rclone-unpack/rclone-v${VERSION}-linux-amd64/rclone" bin/rclone
+          bin/rclone version
+      - name: Test
+        run: |
+          python -m pytest
+          python -m compileall -q src

@@ -1,0 +1,28 @@
+# personal configuration and credentials
+config.toml
+rclone.conf
+.env
+*.pem
+*.json
+!docs/**/*.json
+
+# installed / generated
+bin/rclone
+inventory/
+state/
+work/
+logs/
+reports/
+dist/
+build/
+*.egg-info/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+.DS_Store

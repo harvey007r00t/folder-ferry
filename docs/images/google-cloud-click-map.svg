@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 960" role="img" aria-labelledby="title desc">
+  <title id="title">Google Cloud click map</title>
+  <desc id="desc">Six annotated panels showing where to click in Google Cloud to create a project, enable Drive API, configure OAuth, add the Drive scope, publish the app, and create a Desktop OAuth client.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.title{font-family:ui-sans-serif,system-ui,sans-serif;font-size:24px;font-weight:700;fill:#122033}
+      .sub{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#52657c}
+      .card{fill:#fff;stroke:#c9d5e6;stroke-width:2}
+      .chrome{fill:#edf3fa}.url{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;fill:#3d5268}
+      .step{fill:#0b2239}.steptext{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;font-weight:700;fill:#fff;letter-spacing:.6px}
+      .h{font-family:ui-sans-serif,system-ui,sans-serif;font-size:15px;font-weight:700;fill:#122033}
+      .t{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;fill:#33475f}
+      .small{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;fill:#52657c}
+      .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;fill:#122033}
+      .nav{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;fill:#52657c}
+      .ui{fill:#fbfdff;stroke:#d8e2ee;stroke-width:1.5}
+      .field{fill:#fff;stroke:#c7d3e1;stroke-width:1.5}
+      .blue{fill:#1a73e8}.greentext{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;font-weight:700;fill:#fff}
+      .green{fill:#188038}.gold{fill:#f0a93b;stroke:#fff;stroke-width:4}
+      .pinnum{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:700;fill:#122033;text-anchor:middle}
+      .caption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11.5px;fill:#33475f}
+      .warn{fill:#fff7e8;stroke:#f0dfbe;stroke-width:2}
+      .ok{fill:#f3fff9;stroke:#c9e6d9;stroke-width:2}
+      .link{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:700;fill:#1a5f9e}
+    </style>
+    <filter id="pinShadow" x="-80%" y="-80%" width="260%" height="260%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0b2239" flood-opacity=".35"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7e93a9"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="960" rx="22"/>
+  <text x="40" y="44" class="title">Google Cloud click map — OAuth for Folder Ferry</text>
+  <text x="40" y="70" class="sub">Follow 1 → 6. These are annotated UI maps, not screenshots; Google may rename buttons.</text>
+  <rect x="884" y="28" width="276" height="44" rx="22" fill="#eef5ff" stroke="#bcd4f2"/>
+  <text x="1022" y="55" text-anchor="middle" class="t">console.cloud.google.com</text>
+
+  <!-- STEP 1 -->
+  <g>
+    <rect class="card" x="40" y="112" width="352" height="292" rx="14"/>
+    <rect class="step" x="56" y="128" width="58" height="22" rx="11"/><text x="85" y="143" text-anchor="middle" class="steptext">STEP 1</text>
+    <text x="126" y="145" class="h">Create a project</text>
+    <rect class="chrome" x="56" y="160" width="320" height="24" rx="5"/>
+    <text x="66" y="176" class="url">console.cloud.google.com/projectcreate</text>
+    <rect class="ui" x="56" y="194" width="320" height="126" rx="8"/>
+    <text x="70" y="216" class="small">Google Cloud</text>
+    <rect class="field" x="70" y="224" width="130" height="18" rx="4"/><text x="78" y="237" class="small">Select a project ▾</text>
+    <rect x="130" y="258" width="172" height="30" rx="6" fill="#e8f0fe" stroke="#1a73e8"/>
+    <text x="216" y="278" text-anchor="middle" class="t" fill="#1a5f9e">+ CREATE PROJECT</text>
+    <g filter="url(#pinShadow)"><circle class="gold" cx="302" cy="270" r="16"/><text x="302" y="275" class="pinnum">1</text></g>
+    <text x="56" y="342" class="caption">Click <tspan font-weight="700">CREATE PROJECT</tspan>.</text>
+    <text x="56" y="360" class="caption">Name it <tspan class="mono">folder-ferry</tspan>; open the new</text>
+    <text x="56" y="378" class="caption">project before moving on.</text>
+  </g>
+
+  <!-- STEP 2 -->
+  <g>
+    <rect class="card" x="424" y="112" width="352" height="292" rx="14"/>
+    <rect class="step" x="440" y="128" width="58" height="22" rx="11"/><text x="469" y="143" text-anchor="middle" class="steptext">STEP 2</text>
+    <text x="510" y="145" class="h">Enable Drive API</text>
+    <rect class="chrome" x="440" y="160" width="320" height="24" rx="5"/>
+    <text x="450" y="176" class="url">console.cloud.google.com/apis/library</text>
+    <rect class="ui" x="440" y="194" width="320" height="126" rx="8"/>
+    <text x="454" y="214" class="nav">APIs &amp; Services</text>
+    <text x="454" y="230" class="nav">  Library</text>
+    <rect class="field" x="454" y="240" width="224" height="20" rx="4"/><text x="462" y="254" class="small">Search: Google Drive API</text>
+    <text x="454" y="278" class="t" font-weight="700">Google Drive API</text>
+    <rect class="blue" x="662" y="264" width="74" height="22" rx="4"/>
+    <text x="699" y="279" text-anchor="middle" class="greentext">ENABLE</text>
+    <g filter="url(#pinShadow)"><circle class="gold" cx="722" cy="302" r="16"/><text x="722" y="307" class="pinnum">2</text></g>
+    <text x="440" y="342" class="caption">Search <tspan font-weight="700">Google Drive API</tspan>, open it,</text>
+    <text x="440" y="360" class="caption">click <tspan font-weight="700">ENABLE</tspan>.</text>
+    <text x="440" y="378" class="caption">Wait a few minutes before testing.</text>
+  </g>
+
+  <!-- STEP 3 -->
+  <g>
+    <rect class="card" x="808" y="112" width="352" height="292" rx="14"/>
+    <rect class="step" x="824" y="128" width="58" height="22" rx="11"/><text x="853" y="143" text-anchor="middle" class="steptext">STEP 3</text>
+    <text x="894" y="145" class="h">OAuth branding</text>
+    <rect class="chrome" x="824" y="160" width="320" height="24" rx="5"/>
+    <text x="834" y="176" class="url">console.cloud.google.com/auth/overview</text>
+    <rect class="ui" x="824" y="194" width="320" height="126" rx="8"/>
+    <text x="838" y="214" class="small">Google Auth Platform</text>
+    <text x="838" y="232" class="small">Branding   Audience   Clients   Data access</text>
+    <path d="M838 240h58" stroke="#1a73e8" stroke-width="2"/>
+    <rect class="blue" x="838" y="254" width="100" height="24" rx="4"/>
+    <text x="888" y="270" text-anchor="middle" class="greentext">GET STARTED</text>
+    <text x="952" y="270" class="small">External</text>
+    <g filter="url(#pinShadow)"><circle class="gold" cx="1008" cy="282" r="16"/><text x="1008" y="287" class="pinnum">3</text></g>
+    <text x="824" y="342" class="caption">Start branding. Choose <tspan font-weight="700">External</tspan>.</text>
+    <text x="824" y="360" class="caption">App name: <tspan class="mono">Folder Ferry</tspan>.</text>
+    <text x="824" y="378" class="caption">Add your support email and save.</text>
+  </g>
+
+  <!-- STEP 4 -->
+  <g>
+    <rect class="card" x="40" y="426" width="352" height="292" rx="14"/>
+    <rect class="step" x="56" y="442" width="58" height="22" rx="11"/><text x="85" y="457" text-anchor="middle" class="steptext">STEP 4</text>
+    <text x="126" y="459" class="h">Add the Drive scope</text>
+    <rect class="chrome" x="56" y="474" width="320" height="24" rx="5"/>
+    <text x="66" y="490" class="url">console.cloud.google.com/auth/scopes</text>
+    <rect class="ui" x="56" y="508" width="320" height="126" rx="8"/>
+    <text x="70" y="528" class="small">Data access</text>
+    <rect x="70" y="538" width="160" height="22" rx="4" fill="#e8f0fe" stroke="#1a73e8"/>
+    <text x="150" y="553" text-anchor="middle" class="small" fill="#1a5f9e">ADD OR REMOVE SCOPES</text>
+    <rect x="70" y="570" width="286" height="20" rx="3" fill="#f0f4f9"/>
+    <text x="78" y="584" class="mono">.../auth/drive</text>
+    <g filter="url(#pinShadow)"><circle class="gold" cx="302" cy="552" r="16"/><text x="302" y="557" class="pinnum">4</text></g>
+    <text x="56" y="656" class="caption">Add the full scope:</text>
+    <text x="56" y="674" class="mono">https://www.googleapis.com/auth/drive</text>
+    <text x="56" y="694" class="caption">Select it and click <tspan font-weight="700">Update / Save</tspan>.</text>
+  </g>
+
+  <!-- STEP 5 -->
+  <g>
+    <rect class="card" x="424" y="426" width="352" height="292" rx="14"/>
+    <rect class="step" x="440" y="442" width="58" height="22" rx="11"/><text x="469" y="457" text-anchor="middle" class="steptext">STEP 5</text>
+    <text x="510" y="459" class="h">Audience + publish</text>
+    <rect class="chrome" x="440" y="474" width="320" height="24" rx="5"/>
+    <text x="450" y="490" class="url">console.cloud.google.com/auth/audience</text>
+    <rect class="ui" x="440" y="508" width="320" height="126" rx="8"/>
+    <text x="454" y="528" class="small">Audience</text>
+    <rect x="454" y="538" width="138" height="20" rx="3" fill="#f0f4f9"/><text x="462" y="552" class="small">source@gmail.com</text>
+    <rect x="454" y="562" width="160" height="20" rx="3" fill="#f0f4f9"/><text x="462" y="576" class="small">destination@gmail.com</text>
+    <rect class="blue" x="650" y="542" width="92" height="22" rx="4"/>
+    <text x="696" y="557" text-anchor="middle" class="greentext">PUBLISH APP</text>
+    <g filter="url(#pinShadow)"><circle class="gold" cx="700" cy="586" r="16"/><text x="700" y="591" class="pinnum">5</text></g>
+    <text x="440" y="656" class="caption">Add <tspan font-weight="700">both accounts</tspan> as test users.</text>
+    <text x="440" y="674" class="caption">Click <tspan font-weight="700">PUBLISH APP</tspan> and confirm.</text>
+    <text x="440" y="694" class="caption">This avoids 7-day token expiry.</text>
+  </g>
+
+  <!-- STEP 6 -->
+  <g>
+    <rect class="card" x="808" y="426" width="352" height="292" rx="14"/>
+    <rect class="step" x="824" y="442" width="58" height="22" rx="11"/><text x="853" y="457" text-anchor="middle" class="steptext">STEP 6</text>
+    <text x="894" y="459" class="h">Desktop OAuth client</text>
+    <rect class="chrome" x="824" y="474" width="320" height="24" rx="5"/>
+    <text x="834" y="490" class="url">console.cloud.google.com/auth/clients</text>
+    <rect class="ui" x="824" y="508" width="320" height="126" rx="8"/>
+    <text x="838" y="528" class="small">Clients</text>
+    <rect x="838" y="538" width="98" height="22" rx="4" fill="#e8f0fe" stroke="#1a73e8"/>
+    <text x="887" y="553" text-anchor="middle" class="small" fill="#1a5f9e">+ CREATE CLIENT</text>
+    <rect x="838" y="570" width="202" height="46" rx="4" class="field"/>
+    <text x="848" y="586" class="small">Application type</text>
+    <text x="848" y="604" class="t" font-weight="700">Desktop app</text>
+    <g filter="url(#pinShadow)"><circle class="gold" cx="1004" cy="584" r="16"/><text x="1004" y="589" class="pinnum">6</text></g>
+    <text x="824" y="656" class="caption">Create client → <tspan font-weight="700">Desktop app</tspan>.</text>
+    <text x="824" y="674" class="caption">Copy the <tspan font-weight="700">Client ID</tspan> and</text>
+    <text x="824" y="694" class="caption"><tspan font-weight="700">Client secret</tspan>. Secret is shown once.</text>
+  </g>
+
+  <rect class="ok" x="40" y="748" width="536" height="172" rx="12"/>
+  <text x="60" y="780" class="h">Then run <tspan class="mono">ferry setup</tspan></text>
+  <text x="60" y="804" class="t">Paste the Client ID and Client secret into rclone's prompts.</text>
+  <text x="60" y="826" class="t">These are not tokens. Tokens are created after browser approval and stay in</text>
+  <text x="60" y="848" class="mono">~/.config/rclone/rclone.conf</text>
+  <text x="60" y="874" class="t">The source folder URL/ID is pasted into <tspan class="mono">ferry setup</tspan>, not Google Cloud.</text>
+  <text x="60" y="898" class="t">Never paste a token or client secret into this repository.</text>
+
+  <rect class="warn" x="600" y="748" width="560" height="172" rx="12"/>
+  <text x="620" y="780" class="h">Why this is a map, not a screenshot</text>
+  <text x="620" y="804" class="t">Google changes the console. The safe fallback is to open the URL printed</text>
+  <text x="620" y="826" class="t">on each card and search for the named page or button.</text>
+  <text x="620" y="852" class="t">If the UI differs, follow the same concepts:</text>
+  <text x="620" y="874" class="t">project → Drive API → External consent → Drive scope → audience/publish</text>
+  <text x="620" y="896" class="t">→ Desktop client. A Workspace admin can still block the app.</text>
+  <text x="620" y="920" class="caption">Full text: docs/SETUP.md · Printable checklist: docs/CHECKLIST.md</text>
+</svg>

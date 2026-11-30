@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" role="img" aria-labelledby="title desc">
+  <title id="title">Folder Ferry architecture</title>
+  <desc id="desc">Folder Ferry plans and tracks a migration while rclone performs the transfers between two Google Drive accounts.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}
+      .box{fill:#fff;stroke:#c9d5e6;stroke-width:2;rx:16}
+      .accent{fill:#0b6bcb}
+      .accent2{fill:#0a8f6b}
+      .warm{fill:#f59e0b}
+      .title{font:700 22px ui-sans-serif,system-ui,sans-serif;fill:#122033}
+      .h{font:700 18px ui-sans-serif,system-ui,sans-serif;fill:#122033}
+      .t{font:14px ui-sans-serif,system-ui,sans-serif;fill:#33475f}
+      .small{font:12px ui-sans-serif,system-ui,sans-serif;fill:#52657c}
+      .mono{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#122033}
+      .arrow{stroke:#60758d;stroke-width:2.5;fill:none;marker-end:url(#a)}
+      .dash{stroke:#9db0c6;stroke-width:2;stroke-dasharray:7 6;fill:none}
+    </style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#60758d"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="980" height="470" rx="20"/>
+  <text x="40" y="48" class="title">Folder Ferry = safe orchestration around rclone</text>
+
+  <rect x="40" y="90" width="230" height="290" rx="16" fill="#eef5ff" stroke="#c9d5e6" stroke-width="2"/>
+  <text x="62" y="126" class="h">Source Drive</text>
+  <text x="62" y="152" class="t">Folder selected by ID</text>
+  <rect x="62" y="176" width="186" height="54" rx="10" fill="#fff" stroke="#c9d5e6"/>
+  <text x="78" y="208" class="mono">gd1:My Folder</text>
+  <text x="62" y="258" class="small">Files · folders · empty dirs</text>
+  <text x="62" y="279" class="small">Duplicates · archives</text>
+  <text x="62" y="300" class="small">Read-only for Folder Ferry</text>
+
+  <rect x="365" y="90" width="250" height="290" rx="16" fill="#f3fff9" stroke="#c9e6d9" stroke-width="2"/>
+  <text x="388" y="126" class="h">Folder Ferry</text>
+  <text x="388" y="151" class="small">Python orchestration layer</text>
+  <rect x="388" y="172" width="202" height="34" rx="8" fill="#0a8f6b" opacity=".12"/>
+  <text x="400" y="194" class="t">plan · state · markers</text>
+  <rect x="388" y="214" width="202" height="34" rx="8" fill="#0a8f6b" opacity=".12"/>
+  <text x="400" y="236" class="t">scope guard · safety</text>
+  <rect x="388" y="256" width="202" height="34" rx="8" fill="#0a8f6b" opacity=".12"/>
+  <text x="400" y="278" class="t">verify · reports</text>
+  <text x="388" y="326" class="small">SQLite state in your home</text>
+  <text x="388" y="347" class="small">No Drive bytes stored locally</text>
+
+  <rect x="705" y="90" width="235" height="290" rx="16" fill="#fff9ee" stroke="#f0dfbe" stroke-width="2"/>
+  <text x="728" y="126" class="h">Destination Drive</text>
+  <text x="728" y="152" class="t">New folder or path</text>
+  <rect x="728" y="176" width="188" height="54" rx="10" fill="#fff" stroke="#f0dfbe"/>
+  <text x="744" y="208" class="mono">gd2:Archive/My Folder</text>
+  <text x="728" y="258" class="small">Same tree, duplicates and</text>
+  <text x="728" y="279" class="small">empty folders preserved</text>
+  <text x="728" y="300" class="small">Written by rclone</text>
+
+  <rect x="318" y="405" width="345" height="42" rx="10" fill="#e9f0fa"/>
+  <text x="336" y="431" class="mono">rclone v1.76.0 (pinned, checksum-verified)</text>
+  <path class="arrow" d="M270 235 L365 235"/>
+  <path class="arrow" d="M615 235 L705 235"/>
+  <path class="dash" d="M480 380 L480 405"/>
+  <text x="490" y="397" class="small">engine</text>
+</svg>

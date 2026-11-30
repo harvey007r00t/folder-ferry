@@ -1,0 +1,2 @@
+# Folder Ferry core uses only the Python standard library.
+# rclone is installed separately by ./install.sh.

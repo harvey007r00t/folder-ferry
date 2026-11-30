@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" role="img" aria-labelledby="title desc">
+  <title id="title">Folder Ferry setup checkpoints</title>
+  <desc id="desc">Five checkpoints: Google Cloud, rclone remotes, source folder, destination, and preflight, with tokens stored only in rclone.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.title{font:700 23px ui-sans-serif,system-ui,sans-serif;fill:#122033}
+      .sub{font:14px ui-sans-serif,system-ui,sans-serif;fill:#52657c}
+      .step{fill:#fff;stroke:#c9d5e6;stroke-width:2}
+      .num{fill:#0a8f6b}.ntext{font:700 18px ui-sans-serif,system-ui,sans-serif;fill:#fff}
+      .h{font:700 15px ui-sans-serif,system-ui,sans-serif;fill:#122033}
+      .t{font:12.5px ui-sans-serif,system-ui,sans-serif;fill:#33475f}
+      .mono{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#122033}
+      .arrow{stroke:#7e93a9;stroke-width:2.5;fill:none;marker-end:url(#a)}
+      .token{fill:#fff7e8;stroke:#f0dfbe;stroke-width:2}
+    </style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7e93a9"/></marker>
+  </defs>
+  <rect class="bg" width="1040" height="540" rx="20"/>
+  <text x="36" y="46" class="title">ferry setup — five checkpoints</text>
+  <text x="36" y="72" class="sub">One OAuth app. Two rclone remotes. One source folder. One destination. One preflight.</text>
+
+  <rect class="step" x="36" y="105" width="180" height="150" rx="14"/>
+  <circle class="num" cx="64" cy="133" r="16"/><text x="58" y="139" class="ntext">1</text>
+  <text x="88" y="139" class="h">Google Cloud</text>
+  <text x="52" y="166" class="t">Create project</text>
+  <text x="52" y="186" class="t">Enable Drive API</text>
+  <text x="52" y="206" class="t">External consent</text>
+  <text x="52" y="226" class="t">Desktop OAuth client</text>
+
+  <rect class="step" x="236" y="105" width="180" height="150" rx="14"/>
+  <circle class="num" cx="264" cy="133" r="16"/><text x="258" y="139" class="ntext">2</text>
+  <text x="288" y="139" class="h">rclone remotes</text>
+  <text x="252" y="166" class="mono">gd1 = source</text>
+  <text x="252" y="186" class="mono">gd2 = destination</text>
+  <text x="252" y="210" class="t">same Client ID/secret</text>
+  <text x="252" y="230" class="t">browser approvals</text>
+
+  <rect class="step" x="436" y="105" width="180" height="150" rx="14"/>
+  <circle class="num" cx="464" cy="133" r="16"/><text x="458" y="139" class="ntext">3</text>
+  <text x="488" y="139" class="h">Source folder</text>
+  <text x="452" y="166" class="t">paste folder URL/ID</text>
+  <text x="452" y="186" class="t">setup sets root_folder_id</text>
+  <text x="452" y="210" class="t">scope guard checks it</text>
+  <text x="452" y="230" class="t">no whole-Drive copy</text>
+
+  <rect class="step" x="636" y="105" width="180" height="150" rx="14"/>
+  <circle class="num" cx="664" cy="133" r="16"/><text x="658" y="139" class="ntext">4</text>
+  <text x="688" y="139" class="h">Destination</text>
+  <text x="652" y="166" class="t">name/path on gd2</text>
+  <text x="652" y="186" class="t">upload speed</text>
+  <text x="652" y="206" class="t">expected size</text>
+  <text x="652" y="226" class="t">share source as Viewer</text>
+
+  <rect class="step" x="836" y="105" width="168" height="150" rx="14"/>
+  <circle class="num" cx="864" cy="133" r="16"/><text x="858" y="139" class="ntext">5</text>
+  <text x="888" y="139" class="h">Preflight</text>
+  <text x="852" y="166" class="t">access + scope</text>
+  <text x="852" y="186" class="t">space + memory</text>
+  <text x="852" y="206" class="t">server-side copy</text>
+  <text x="852" y="226" class="t">archive probe</text>
+
+  <path class="arrow" d="M216 180 L236 180"/>
+  <path class="arrow" d="M416 180 L436 180"/>
+  <path class="arrow" d="M616 180 L636 180"/>
+  <path class="arrow" d="M816 180 L836 180"/>
+
+  <rect class="token" x="236" y="300" width="568" height="80" rx="12"/>
+  <text x="256" y="328" class="h">Where do the tokens go?</text>
+  <text x="256" y="352" class="t">rclone stores refresh tokens in ~/.config/rclone/rclone.conf (mode 600).</text>
+  <text x="256" y="372" class="t">Folder Ferry keeps only paths and state; no tokens are pasted into this repo.</text>
+
+  <rect class="step" x="36" y="410" width="968" height="92" rx="12" fill="#f3fff9" stroke="#c9e6d9"/>
+  <text x="56" y="440" class="h">If setup stops halfway</text>
+  <text x="56" y="464" class="t">Run <tspan class="mono">ferry doctor</tspan> for a read-only diagnosis, then <tspan class="mono">ferry setup</tspan> to resume.</text>
+  <text x="56" y="486" class="t">Finished setup: <tspan class="mono">ferry start</tspan> · progress: <tspan class="mono">ferry status --folders</tspan> or <tspan class="mono">ferry watch</tspan>.</text>
+</svg>

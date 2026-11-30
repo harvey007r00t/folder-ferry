@@ -1,0 +1,65 @@
+# Folder Ferry configuration
+# Run `ferry setup` for the guided version. This file is for manual editing.
+# Never commit a real config.toml or rclone.conf.
+
+[remotes]
+# gd1 is the source remote. Point it at the folder you want to move:
+#   set gd1 root_folder_id to the folder ID, then keep source = "gd1:"
+#   or set source = "gd1:My Folder" and leave root_folder_id blank.
+# The scope guard is optional; set inventory_root_name to the source folder
+# name to make it impossible to accidentally copy the whole parent Drive.
+source = "gd1:"
+# Destination root. The source folder's CONTENTS go inside this path.
+#   dest = "gd2:Archive/My Folder"
+dest = "gd2:Destination Folder"
+inventory_root_name = ""
+server_side = true
+
+[rclone]
+# The installer places rclone here. You can also use "rclone" from PATH.
+binary = "bin/rclone"
+# Empty uses rclone's default config (~/.config/rclone/rclone.conf).
+config = ""
+transfers = 8
+checkers = 16
+tpslimit = 8
+drive_chunk_size = "32M"
+
+[transfer]
+# Upload speed in megabits/sec; 0 disables --bwlimit.
+upload_mbps = 10.0
+# Optional explicit rclone bwlimit, e.g. "0.8M"; empty derives from upload_mbps.
+bwlimit = ""
+# Stop after this many minutes per invocation; rerun to resume.
+max_run_minutes = 240
+# Do not start an archive extraction with less than this much window left.
+min_zip_minutes = 45
+max_attempts = 5
+# Google's daily write ceiling is commonly 750 GiB; keep a margin.
+daily_write_cap_gb = 700
+# Expected destination size for the free-space preflight. 0 = no minimum.
+expected_gb = 0
+# Local space is only for SQLite, lists, logs and reports; no Drive data is staged.
+local_min_free_gb = 2
+copy_empty_dirs = true
+
+[paths]
+inventory = "inventory"
+# Optional reviewed archive list. If missing, archives are copied as files.
+archives_csv = "inventory/archives.csv"
+duplicates_csv = "inventory/duplicates.csv"
+state_db = "state/state.db"
+logs = "logs"
+work = "work"
+reports = "reports"
+
+[safety]
+require_confirmation = true
+marker_prefix = "_folder_ferry"
+# Source-relative glob patterns to skip.
+exclude_patterns = []
+# Optional top-level names used by `--scope memories`.
+memory_top_levels = []
+
+[advanced]
+extra_args = []

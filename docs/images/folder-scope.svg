@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" role="img" aria-labelledby="title desc">
+  <title id="title">Folder scope</title>
+  <desc id="desc">Folder Ferry copies one selected folder and its descendants, not the parent Drive.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.title{font:700 22px ui-sans-serif,system-ui,sans-serif;fill:#122033}
+      .h{font:700 17px ui-sans-serif,system-ui,sans-serif;fill:#122033}
+      .t{font:14px ui-sans-serif,system-ui,sans-serif;fill:#33475f}
+      .small{font:12px ui-sans-serif,system-ui,sans-serif;fill:#52657c}
+      .mono{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#122033}
+      .card{fill:#fff;stroke:#c9d5e6;stroke-width:2}
+      .selected{fill:#e9f7f2;stroke:#0a8f6b;stroke-width:2.5}
+      .other{fill:#fff;stroke:#d8e0ea;stroke-width:1.5}
+      .arrow{stroke:#60758d;stroke-width:2.5;fill:none;marker-end:url(#a)}
+    </style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#60758d"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="920" height="430" rx="20"/>
+  <text x="36" y="46" class="title">Only the selected folder crosses the ferry</text>
+  <text x="36" y="72" class="t">Set gd1 root_folder_id to the folder, or use source = "gd1:My Folder".</text>
+
+  <rect class="card" x="36" y="100" width="300" height="270" rx="14"/>
+  <text x="56" y="132" class="h">Source Drive (parent)</text>
+  <rect class="other" x="60" y="154" width="250" height="38" rx="8"/>
+  <text x="76" y="179" class="mono">Other folder A</text>
+  <rect class="selected" x="60" y="204" width="250" height="42" rx="8"/>
+  <text x="76" y="230" class="mono">My Folder  ← selected</text>
+  <rect class="other" x="60" y="258" width="250" height="38" rx="8"/>
+  <text x="76" y="283" class="mono">Other folder B</text>
+  <text x="60" y="330" class="small">Not copied</text>
+
+  <path class="arrow" d="M350 225 L480 225"/>
+  <text x="380" y="208" class="small">scope guard</text>
+
+  <rect class="card" x="500" y="100" width="380" height="270" rx="14"/>
+  <text x="520" y="132" class="h">Destination Drive</text>
+  <rect x="524" y="154" width="332" height="176" rx="10" fill="#f7fbf9" stroke="#c9e6d9"/>
+  <text x="540" y="181" class="mono">gd2:Archive/My Folder/</text>
+  <text x="540" y="207" class="t">├─ Personal/</text>
+  <text x="540" y="231" class="t">├─ Work/</text>
+  <text x="540" y="255" class="t">├─ empty folders/</text>
+  <text x="540" y="279" class="t">├─ archives/</text>
+  <text x="540" y="303" class="t">└─ duplicates preserved</text>
+  <text x="524" y="356" class="small">Only the contents of My Folder are written.</text>
+</svg>

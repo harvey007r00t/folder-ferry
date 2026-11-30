@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+  <title id="title">rclone setup click map</title>
+  <desc id="desc">Annotated terminal map showing the rclone prompts used by ferry setup, where to paste the OAuth client ID and secret, and which Google account authorizes each remote.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}
+      .title{font-family:ui-sans-serif,system-ui,sans-serif;font-size:24px;font-weight:700;fill:#122033}
+      .sub{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#52657c}
+      .card{fill:#fff;stroke:#c9d5e6;stroke-width:2}
+      .term{fill:#0c1725;stroke:#06101a;stroke-width:2}
+      .termbar{fill:#142436}
+      .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;fill:#dbe7f4}
+      .prompt{fill:#8fe0d8}
+      .answer{fill:#ffffff;font-weight:700}
+      .muted{fill:#8098b0}
+      .goldtext{fill:#ffd27a}
+      .h{font-family:ui-sans-serif,system-ui,sans-serif;font-size:15px;font-weight:700;fill:#122033}
+      .t{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;fill:#33475f}
+      .small{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;fill:#52657c}
+      .stepnum{font-family:ui-sans-serif,system-ui,sans-serif;font-size:13px;font-weight:700;fill:#122033;text-anchor:middle}
+      .gold{fill:#f0a93b;stroke:#fff;stroke-width:3.5}
+      .token{fill:#fff7e8;stroke:#f0dfbe;stroke-width:2}
+      .warn{fill:#fff0f0;stroke:#f1c9c9;stroke-width:2}
+      .ok{fill:#f3fff9;stroke:#c9e6d9;stroke-width:2}
+      .monoSmall{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;fill:#122033}
+    </style>
+    <filter id="pinShadow" x="-80%" y="-80%" width="260%" height="260%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0b2239" flood-opacity=".35"/>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="1200" height="1000" rx="22"/>
+  <text x="40" y="44" class="title">rclone click map — what <tspan font-family="ui-monospace,monospace" font-size="21">ferry setup</tspan> opens</text>
+  <text x="40" y="70" class="sub">One OAuth client, two remotes. The Chrome profile chooses the Google account.</text>
+
+  <rect class="term" x="40" y="110" width="740" height="730" rx="14"/>
+  <rect class="termbar" x="40" y="110" width="740" height="34" rx="14"/>
+  <rect x="40" y="130" width="740" height="14" fill="#142436"/>
+  <circle cx="62" cy="127" r="5" fill="#ff6b6b"/><circle cx="80" cy="127" r="5" fill="#ffd166"/><circle cx="98" cy="127" r="5" fill="#55d6be"/>
+  <text x="120" y="131" class="small" fill="#9fb3c8">ferry setup — terminal</text>
+
+  <g class="mono">
+    <!-- 1 -->
+    <g filter="url(#pinShadow)"><circle class="gold" cx="68" cy="176" r="13"/><text x="68" y="181" class="stepnum">1</text></g>
+    <text x="94" y="181" class="prompt">$ ferry setup</text>
+    <text x="94" y="205" class="muted">[1/5] Google Cloud + OAuth client</text>
+    <text x="94" y="229" class="muted">[2/5] rclone remotes</text>
+    <text x="94" y="253">n) New remote</text>
+
+    <!-- 2 -->
+    <g filter="url(#pinShadow)"><circle class="gold" cx="68" cy="278" r="13"/><text x="68" y="283" class="stepnum">2</text></g>
+    <text x="94" y="283">name&gt; <tspan class="answer">gd1</tspan> <tspan class="muted">(SOURCE)</tspan></text>
+
+    <!-- 3 -->
+    <g filter="url(#pinShadow)"><circle class="gold" cx="68" cy="307" r="13"/><text x="68" y="312" class="stepnum">3</text></g>
+    <text x="94" y="312">Storage&gt; <tspan class="answer">drive</tspan></text>
+
+    <!-- 4 -->
+    <g filter="url(#pinShadow)"><circle class="gold" cx="68" cy="338" r="13"/><text x="68" y="343" class="stepnum">4</text></g>
+    <text x="94" y="341">client_id&gt; <tspan class="answer">....apps.googleusercontent.com</tspan></text>
+    <text x="94" y="365">client_secret&gt; <tspan class="answer">GOCSPX-...</tspan></text>
+
+    <!-- 5 -->
+    <g filter="url(#pinShadow)"><circle class="gold" cx="68" cy="392" r="13"/><text x="68" y="397" class="stepnum">5</text></g>
+    <text x="94" y="397">scope&gt; <tspan class="answer">1</tspan> <tspan class="muted">(full Drive)</tspan></text>
+
+    <!-- 6 -->
+    <g filter="url(#pinShadow)"><circle class="gold" cx="68" cy="421" r="13"/><text x="68" y="426" class="stepnum">6</text></g>
+    <text x="94" y="426">Edit advanced config? <tspan class="answer">n</tspan> <tspan class="muted">(setup sets root)</tspan></text>
+
+    <!-- 7 -->
+    <g filter="url(#pinShadow)"><circle class="gold" cx="68" cy="452" r="13"/><text x="68" y="457" class="stepnum">7</text></g>
+    <text x="94" y="457">Use web browser to authenticate? <tspan class="answer">y</tspan></text>
+    <text x="94" y="481" class="muted">Approve in the SOURCE Chrome profile</text>
+
+    <!-- 8 -->
+    <g filter="url(#pinShadow)"><circle class="gold" cx="68" cy="507" r="13"/><text x="68" y="512" class="stepnum">8</text></g>
+    <text x="94" y="512">Keep this remote? <tspan class="answer">y</tspan></text>
+
+    <text x="94" y="548" class="muted">... create gd2 the same way ...</text>
+    <text x="94" y="572">Sign in as the <tspan class="answer">DESTINATION</tspan> account</text>
+    <text x="94" y="596">Keep this remote? <tspan class="answer">y</tspan></text>
+    <text x="94" y="620">q) Quit config</text>
+
+    <text x="94" y="656" class="prompt">[3/5] Source folder URL or ID: ...</text>
+    <text x="94" y="680" class="prompt">[4/5] Destination + limits: ...</text>
+    <text x="94" y="704" class="prompt">Share source folder? y</text>
+    <text x="94" y="728" class="prompt">[5/5] Preflight ...</text>
+    <text x="94" y="760" class="goldtext">Setup complete. Next: ferry start</text>
+  </g>
+
+  <rect class="card" x="808" y="110" width="352" height="730" rx="14"/>
+  <text x="828" y="142" class="h">What to choose</text>
+  <text x="828" y="164" class="small">The numbers match the terminal.</text>
+
+  <g class="t">
+    <text x="828" y="198"><tspan font-weight="700">1</tspan>  Run <tspan class="monoSmall">ferry setup</tspan>.</text>
+    <text x="828" y="220">   It opens rclone config and creates</text>
+    <text x="828" y="238">   both remotes in one screen.</text>
+
+    <text x="828" y="270"><tspan font-weight="700">2</tspan>  Name: <tspan class="monoSmall">gd1</tspan> (source).</text>
+    <text x="828" y="300"><tspan font-weight="700">3</tspan>  Storage: <tspan class="monoSmall">drive</tspan>.</text>
+
+    <text x="828" y="330"><tspan font-weight="700">4</tspan>  Paste the same Client ID and</text>
+    <text x="828" y="348">   Client secret for both remotes.</text>
+    <text x="828" y="366">   These are not tokens.</text>
+
+    <text x="828" y="396"><tspan font-weight="700">5</tspan>  Scope: <tspan class="monoSmall">1</tspan> = full Drive.</text>
+
+    <text x="828" y="426"><tspan font-weight="700">6</tspan>  Advanced: <tspan class="monoSmall">n</tspan>.</text>
+    <text x="828" y="444">   Setup applies <tspan class="monoSmall">root_folder_id</tspan>.</text>
+    <text x="828" y="462">   If you set it manually, choose <tspan class="monoSmall">y</tspan>.</text>
+
+    <text x="828" y="492"><tspan font-weight="700">7</tspan>  Browser: <tspan class="monoSmall">y</tspan>. Approve gd1 in</text>
+    <text x="828" y="510">   the <tspan font-weight="700">source</tspan> profile; approve gd2 in</text>
+    <text x="828" y="528">   the <tspan font-weight="700">destination</tspan> profile.</text>
+
+    <text x="828" y="558"><tspan font-weight="700">8</tspan>  Keep each remote: <tspan class="monoSmall">y</tspan>.</text>
+    <text x="828" y="576">   Then <tspan class="monoSmall">q</tspan> to return to setup.</text>
+  </g>
+
+  <rect class="warn" x="828" y="604" width="312" height="96" rx="9"/>
+  <text x="844" y="628" class="h" font-size="13">Wrong Google account?</text>
+  <text x="844" y="650" class="t">Do not click Allow. Copy the</text>
+  <text x="844" y="668" class="t"><tspan class="monoSmall">http://127.0.0.1:...</tspan> URL into the</text>
+  <text x="844" y="686" class="t">correct Chrome profile instead.</text>
+
+  <rect class="token" x="828" y="720" width="312" height="96" rx="9"/>
+  <text x="844" y="744" class="h" font-size="13">Where tokens live</text>
+  <text x="844" y="767" class="monoSmall">~/.config/rclone/rclone.conf</text>
+  <text x="844" y="788" class="t">mode 600 · never in this repo · no</text>
+  <text x="844" y="806" class="t">token is pasted into config.toml</text>
+
+  <rect class="ok" x="40" y="866" width="1120" height="94" rx="12"/>
+  <text x="60" y="896" class="h">Do not mix the two accounts</text>
+  <text x="60" y="920" class="t">The browser session—not rclone—decides which Google account gets the token. Use two Chrome profiles, or a private window, for gd1 and gd2.</text>
+  <text x="60" y="942" class="t">If the source is a Shared Drive or a Workspace admin blocks the app, read docs/SETUP.md section 13 before continuing.</text>
+</svg>

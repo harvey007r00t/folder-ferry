@@ -1,0 +1,16 @@
+[Unit]
+Description=Folder Ferry migration window
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Adjust this if you installed ferry outside ~/.local/bin.
+ExecStart=%h/.local/bin/ferry start --yes --minutes 240
+SuccessExitStatus=0 75 130
+TimeoutStartSec=5h
+TimeoutStopSec=300
+Nice=10
+
+[Install]
+WantedBy=default.target
